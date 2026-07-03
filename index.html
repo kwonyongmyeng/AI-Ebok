@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>만세력 · 사주풀이</title>
+  <meta name="description" content="천문 계산 기반 만세력과 사주팔자 풀이 — 절기, 음력, 일진, 대운, 십성, 오행 분석" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="site">
+      <div class="hanja-deco">四柱八字 萬歲曆</div>
+      <h1>만세력 <span class="dot">·</span> 사주풀이</h1>
+      <p class="tagline">천문 계산으로 절기와 음력을 산출하는 정통 만세력</p>
+    </header>
+
+    <nav class="tabs">
+      <button type="button" class="tab-btn active" data-tab="tab-saju">사주풀이</button>
+      <button type="button" class="tab-btn" data-tab="tab-calendar">만세력 달력</button>
+    </nav>
+
+    <!-- ================= 사주풀이 ================= -->
+    <section id="tab-saju" class="tab-panel active">
+      <div class="card">
+        <h2>생년월일시 입력</h2>
+        <form id="saju-form" class="form-grid">
+          <div class="form-row">
+            <label class="row-label">양력 / 음력</label>
+            <div class="radio-group">
+              <label><input type="radio" name="caltype" value="solar" checked /><span>양력</span></label>
+              <label><input type="radio" name="caltype" value="lunar" /><span>음력</span></label>
+            </div>
+            <label class="chk" id="leap-wrap" style="display:none">
+              <input type="checkbox" id="in-leap" /> 윤달
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="row-label" for="in-year">생년월일</label>
+            <select id="in-year"></select>
+            <select id="in-month"></select>
+            <select id="in-day"></select>
+          </div>
+          <div class="form-row">
+            <label class="row-label" for="in-hour">태어난 시각</label>
+            <select id="in-hour"></select>
+            <select id="in-minute"></select>
+            <label class="chk"><input type="checkbox" id="in-time-unknown" /> 시간 모름</label>
+          </div>
+          <div class="form-row">
+            <label class="row-label">성별</label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="M" checked /><span>남자</span></label>
+              <label><input type="radio" name="gender" value="F" /><span>여자</span></label>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="row-label">옵션</label>
+            <label class="chk"><input type="checkbox" id="in-tst" checked /> 진태양시 보정 (서울 기준 약 −32분)</label>
+          </div>
+          <p class="hint">
+            시각은 태어날 당시 한국의 시계 시각 그대로 입력하세요.
+            1954~1961년의 표준시(UTC+8:30)와 1948~1960·1987~1988년의 서머타임은 자동으로 보정됩니다.
+          </p>
+          <button type="submit" class="btn-primary">사주 보기</button>
+        </form>
+      </div>
+      <div id="saju-result"></div>
+    </section>
+
+    <!-- ================= 만세력 달력 ================= -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="card">
+        <div class="cal-controls">
+          <button type="button" id="cal-prev">◀ 이전</button>
+          <select id="cal-year"></select>
+          <select id="cal-month"></select>
+          <button type="button" id="cal-next">다음 ▶</button>
+          <button type="button" id="cal-today">오늘</button>
+        </div>
+        <h2 id="cal-title"></h2>
+        <div id="cal-grid" class="cal-grid"></div>
+        <div id="cal-detail" style="display:none"></div>
+        <p class="note">
+          날짜를 누르면 일진·음력·절기 정보를 볼 수 있습니다.
+          절기 시각은 한국 표준시(KST) 기준이며, 음력은 무중치윤법으로 계산한 값입니다 (1900~2100년 지원).
+        </p>
+      </div>
+    </section>
+
+    <footer class="site">
+      <p>절기·합삭 시각은 천문 알고리즘으로 계산한 근사값(오차 수 분 이내)입니다. 본 풀이는 재미와 참고를 위한 것입니다.</p>
+    </footer>
+  </div>
+
+  <script src="./js/manseryeok.js"></script>
+  <script src="./js/saju.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
